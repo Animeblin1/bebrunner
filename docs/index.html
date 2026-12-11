@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>bebrunner</title>
+<style>
+  html { background: #000; }
+  body { background: #000; color: #e6e6e6; margin: 0; }
+  pre { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 24px; margin: 0; }
+</style>
+<pre>
+bebrunner
+=========
+
+US-only SOCKS5 proxy feed, rebuilt by GitHub Actions every 5 minutes.
+Verified TLS exit, US geo, split into elite (no leak headers) and standard (leaky).
+
+files
+-----
+elite.txt    proxies with no leak headers, one per line
+standard.txt working US proxies that do leak headers
+raw.txt      both classes, class after the proxy: socks5://1.2.3.4:1080 elite
+random.txt   one random proxy, rotated on every run
+proxy.pac    PAC: route each host through a random elite proxy, DIRECT fallback
+
+curl
+----
+curl -s https://animeblin1.github.io/bebrunner/random.txt
+curl -s https://animeblin1.github.io/bebrunner/elite.txt | shuf -n1
+curl -s https://animeblin1.github.io/bebrunner/elite.txt
+
+pac
+---
+point the OS / browser / SwitchyOmega at:
+https://animeblin1.github.io/bebrunner/proxy.pac
+
+redirect helper
+---------------
+/bebrunner/go.html?u=https://example.com
+
+note
+----
+GitHub Pages is static hosting: it cannot forward or redirect traffic server-side,
+so there is no real CORS proxy here. Everything above is a plain file served with
+access-control-allow-origin: *.
+
+source
+------
+https://github.com/Animeblin1/bebrunner
+</pre>
